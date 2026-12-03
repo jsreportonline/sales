@@ -1,15 +1,15 @@
-FROM node:16-alpine3.16
-EXPOSE 1500
+FROM node:26-alpine3.24
 
-RUN apk add --update curl
+RUN apk add --no-cache curl
 
-RUN mkdir -p /usr/src/app
 WORKDIR /usr/src/app
 
-COPY package.json /usr/src/app/
-RUN npm install --production
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-COPY . /usr/src/app
+COPY . .
+
+USER node
 
 EXPOSE 1500
 
