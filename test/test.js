@@ -1,5 +1,5 @@
 process.env.extensions_mongodbStore_uri = 'mongodb://127.0.0.1:27017/sales-test'
-process.env['db:salesDatabaseName'] = 'sales-test'
+process.env.db_salesDatabaseName = 'sales-test'
 
 require('should')
 const mongo = require('../lib/mongo')
